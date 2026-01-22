@@ -16,8 +16,13 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "Frictionless",
+            path: "FrictionlessMonitor/FrictionlessMonitor",
             resources: [
-                .process("Resources")
+                .process("Resources"),
+                .process("Assets.xcassets")
             ]),
+        .testTarget(
+            name: "FrictionlessTests",
+            dependencies: ["Frictionless"]),
     ]
 )
