@@ -74,7 +74,7 @@ struct DetailedStatsView: View {
                 
                 CompactCard(
                     icon: "network",
-                    color: .purple,
+                    color: .cyan,
                     title: "Net",
                     value: formatBytes(monitor.networkIn + monitor.networkOut) + "/s",
                     subtext: "↓\(formatBytes(monitor.networkIn)) ↑\(formatBytes(monitor.networkOut))",

@@ -350,7 +350,7 @@ struct NetworkDetailView: View {
                 .interpolationMethod(.monotone)
             }
             .chartForegroundStyleScale([
-                "Download": .purple,
+                "Download": .cyan,
                 "Upload": .orange
             ])
             .chartXAxis(.hidden)
@@ -364,13 +364,13 @@ struct NetworkDetailView: View {
             // Legend with speeds
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Circle().fill(Color.purple).frame(width: 8, height: 8)
+                    Circle().fill(Color.cyan).frame(width: 8, height: 8)
                     Text("Download:")
                         .font(.system(size: 11))
                     Spacer()
                     Text(formatBytes(monitor.networkIn) + "/s")
                         .font(.system(size: 11, design: .monospaced))
-                        .foregroundColor(.purple)
+                        .foregroundColor(.cyan)
                 }
                 HStack {
                     Circle().fill(Color.orange).frame(width: 8, height: 8)
