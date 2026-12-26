@@ -29,7 +29,7 @@ final class CounterTests: XCTestCase {
 
     func testNetworkPortsAreClassified() {
         for n in ["en0", "en12", "pdp_ip0"] { XCTAssertTrue(NetworkSampler.isPhysical(n)); XCTAssertFalse(NetworkSampler.isTunnel(n)) }
-        for n in ["utun3", "ipsec0"] { XCTAssertTrue(NetworkSampler.isTunnel(n)); XCTAssertFalse(NetworkSampler.isPhysical(n)) }
+        for n in ["utun3", "ipsec0", "ppp0"] { XCTAssertTrue(NetworkSampler.isTunnel(n)); XCTAssertFalse(NetworkSampler.isPhysical(n)) }
         for n in ["lo0", "bridge0", "awdl0", "llw0", "ap1", "gif0"] { XCTAssertFalse(NetworkSampler.isPhysical(n) || NetworkSampler.isTunnel(n), n) }
     }
 
@@ -123,6 +123,18 @@ final class HistoryTests: XCTestCase {
             let b = h.buckets(.cpu, columns: columns, window: 60, sampleInterval: 1)
             XCTAssertFalse(b.contains { $0 == nil }, "\(columns) columns: \(b)")
         }
+    }
+
+    func testFasterSamplingLeavesOldGraphsWhole() {
+        var h = History()
+        for t in stride(from: 0.0, through: 40, by: 5) { var s = Snapshot.fixture(time: t, cpu: 42); s.interval = 5; h.append(s) }
+        for t in stride(from: 40.5, through: 45, by: 0.5) { var s = Snapshot.fixture(time: t, cpu: 42); s.interval = 0.5; h.append(s) }
+        XCTAssertFalse(h.buckets(.cpu, columns: 80, window: 40, sampleInterval: 0.5).contains { $0 == nil })
+    }
+
+    func testAbsurdVolumeSizesDoNotTrap() {
+        XCTAssertNil(VolumeSampler.bytes(.max, 4096))
+        XCTAssertEqual(VolumeSampler.bytes(10, 4096), 40960)
     }
 
     func testOldColumnsKeepTheirHeightAsTimePasses() {

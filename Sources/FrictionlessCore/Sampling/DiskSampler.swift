@@ -71,16 +71,21 @@ final class VolumeSampler: @unchecked Sendable {
             let isRoot = path == "/"
             guard isRoot || fs.f_flags & UInt32(MNT_DONTBROWSE) == 0 else { continue }
             let block = UInt64(fs.f_bsize)
-            let total = UInt64(fs.f_blocks) * block
-            guard total > 0 else { continue }
+            guard let total = Self.bytes(UInt64(fs.f_blocks), block), total > 0 else { continue }
             volumes.append(VolumeReading(
                 name: isRoot ? rootName : (path as NSString).lastPathComponent, path: path, total: total,
-                free: UInt64(fs.f_bavail) * block, purgeable: isRoot ? extra : 0,
+                free: Self.bytes(UInt64(fs.f_bavail), block) ?? 0, purgeable: isRoot ? extra : 0,
                 isLocal: fs.f_flags & UInt32(MNT_LOCAL) != 0))
         }
         return volumes.sorted { a, b in
             (a.path == "/" ? 0 : a.isLocal ? 1 : 2, a.name.lowercased()) < (b.path == "/" ? 0 : b.isLocal ? 1 : 2, b.name.lowercased())
         }
+    }
+
+    /// Some network and virtual volumes report nonsense sizes, so this must not trap. `nil` when it can't be real.
+    static func bytes(_ blocks: UInt64, _ size: UInt64) -> UInt64? {
+        let (value, overflow) = blocks.multipliedReportingOverflow(by: size)
+        return overflow ? nil : value
     }
 
     private func refreshPurgeable(now: Double) {

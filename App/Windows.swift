@@ -7,6 +7,7 @@ final class DropPanel: NSPanel, NSWindowDelegate {
     private let controller: ScreenController
     private var clickMonitor: Any?
     private weak var anchor: NSStatusBarButton?
+    private var anchorID: NSUserInterfaceItemIdentifier?
     private var closedAt = -Double.infinity
     var onDismiss: () -> Void = {}
 
@@ -40,7 +41,7 @@ final class DropPanel: NSPanel, NSWindowDelegate {
 
     func show(at button: NSStatusBarButton?, page: Page) {
         anchor = button
-        controller.view.pointSize = controller.view.pointSize
+        anchorID = button?.identifier
         fit()
         controller.go(page)
         makeKeyAndOrderFront(nil)
@@ -62,10 +63,18 @@ final class DropPanel: NSPanel, NSWindowDelegate {
 
     func windowDidResignKey(_ notification: Notification) { dismiss() }
 
+    /// Changing the layout replaces the menu bar items. Follow the same gauge's new one, so a click on it still closes the panel.
+    func reanchor(to buttons: [NSStatusBarButton]) {
+        guard !buttons.contains(where: { $0 === anchor }) else { return }
+        anchor = buttons.first { $0.identifier == anchorID } ?? buttons.first
+    }
+
     /// Sizes to a whole number of cells and stays inside the screen the menu bar item is on.
     func fit() {
         let screen = anchor?.window?.screen ?? NSScreen.main
-        guard let area = screen?.visibleFrame else { return }
+        guard let screen, case let area = screen.visibleFrame else { return }
+        // Cells differ in size between display densities, so measure for the display it is about to open on.
+        controller.view.match(scale: screen.backingScaleFactor)
         let cell = controller.view.painter.cell
         let margin: CGFloat = 6
         let columns = min(Screen.minimumWidth, Int((area.width - margin * 2) / cell.width))

@@ -47,6 +47,21 @@ struct SelfTest {
             }
         }
 
+        monitor.edit { $0 = Prefs(); $0.shown = Set(Gauge.allCases); $0.layout = .rotate }
+        await settle()
+        let kept = statusBar.buttons.first
+        monitor.edit { $0.rotationSeconds = 10; $0.shown = [.cpu, .net] }
+        check("changing gauges keeps the menu bar item, and so its place", kept != nil && kept === statusBar.buttons.first)
+        monitor.edit { $0.layout = .split }
+        await settle()
+        panel.toggle(at: statusBar.buttons.last, page: .network)
+        monitor.edit { $0.shown = [.cpu, .ram, .net] }
+        await settle(1)
+        check("the panel stays open while its item is replaced", panel.isVisible)
+        if let button = statusBar.buttons.last { press(button, .leftMouseDown) }
+        await settle()
+        check("one click still closes the panel after its item was replaced", !panel.isVisible)
+
         let seen = SeenMenu()
         let token = NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: nil) { note in
             nonisolated(unsafe) let opened = note.object as? NSMenu
@@ -58,6 +73,14 @@ struct SelfTest {
         await settle(1.4)
         NotificationCenter.default.removeObserver(token)
         check("right click opens the menu", seen.menu?.items.contains { $0.title.hasPrefix("Quit") } == true && !panel.isVisible)
+
+        monitor.edit { $0.textSize = Prefs.textSizes[0] }
+        let screen2 = ScreenController(monitor: monitor, inWindow: true), window = MonitorWindow(controller: screen2)
+        window.setFrameAutosaveName("")
+        window.setContentSize(window.contentMinSize)
+        screen2.view.pointSize = CGFloat(Prefs.textSizes.last ?? 18)
+        window.applyLimits()
+        check("a small window grows with the text", screen2.view.capacity.columns >= Screen.minimumWidth && screen2.view.capacity.rows >= Screen.minimumHeight)
 
         panel.toggle(at: statusBar.buttons.first, page: .overview)
         for size in Prefs.textSizes {

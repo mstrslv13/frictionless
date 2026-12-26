@@ -15,8 +15,9 @@ struct NetworkSampler {
 
     /// Physical ports only. Bridges, AirDrop links and VPN tunnels carry traffic that is
     /// also counted on a physical port, so v1's "sum everything" overstated the totals.
-    static func isPhysical(_ name: String) -> Bool { name.hasPrefix("en") || name.hasPrefix("pdp_ip") || name.hasPrefix("ppp") }
-    static func isTunnel(_ name: String) -> Bool { ["utun", "ipsec", "tun", "tap", "wg"].contains { name.hasPrefix($0) } }
+    static func isPhysical(_ name: String) -> Bool { name.hasPrefix("en") || name.hasPrefix("pdp_ip") }
+    /// `ppp` is an L2TP VPN or PPPoE. Both run over a port that is already counted.
+    static func isTunnel(_ name: String) -> Bool { ["utun", "ipsec", "ppp", "tun", "tap", "wg"].contains { name.hasPrefix($0) } }
 
     mutating func sample(elapsed: Double, now: Double) -> NetworkReading {
         var addresses: [String: String] = [:], addresses6: [String: String] = [:]
@@ -31,7 +32,7 @@ struct NetworkSampler {
                 let name = String(cString: item.pointee.ifa_name)
                 switch Int32(address.pointee.sa_family) {
                 case AF_LINK: names.append(name)
-                case AF_INET: if addresses[name] == nil { addresses[name] = Self.text(address) }
+                case AF_INET: if addresses[name] == nil, let text = Self.text(address), !text.hasPrefix("169.254.") { addresses[name] = text } // Self-assigned: no real address.
                 case AF_INET6: if addresses6[name] == nil, let text = Self.text(address), !text.hasPrefix("fe80") { addresses6[name] = text }
                 default: break
                 }

@@ -35,6 +35,8 @@ public struct History: Sendable {
     private var head = 0
     private var times: [Double]
     private var dates: [Double]
+    /// Seconds since the sample before, or 0 when it was the first after a break.
+    private var steps: [Double]
     private var values: [[Double]]
 
     /// Large enough for an hour at the fastest rate.
@@ -42,6 +44,7 @@ public struct History: Sendable {
         self.capacity = capacity
         times = Array(repeating: 0, count: capacity)
         dates = Array(repeating: 0, count: capacity)
+        steps = Array(repeating: 0, count: capacity)
         values = Array(repeating: Array(repeating: .nan, count: capacity), count: Metric.allCases.count)
     }
 
@@ -50,6 +53,7 @@ public struct History: Sendable {
         if count > 0, s.time <= times[index(count - 1)] { return }
         times[head] = s.time
         dates[head] = s.date.timeIntervalSince1970
+        steps[head] = s.interval
         for metric in Metric.allCases { values[metric.rawValue][head] = metric.value(in: s) ?? .nan }
         head = (head + 1) % capacity
         count = Swift.min(count + 1, capacity)
@@ -78,13 +82,16 @@ public struct History: Sendable {
         let firstBucket = last - Double(columns - 1)
         var sums = [Double](repeating: 0, count: columns), hits = [Int](repeating: 0, count: columns)
         var newest = [Double](repeating: 0, count: columns)
-        let start = lowerBound(firstBucket * width - sampleInterval * 2)
-        var held: (time: Double, value: Double)?
+        let slowest = Swift.max(sampleInterval, Prefs.intervals.max() ?? sampleInterval)
+        let start = lowerBound(firstBucket * width - slowest * 2)
+        // The interval may have changed since a sample was taken, so go by the one it was taken at.
+        func hold(_ p: Int) -> Double { Swift.max(sampleInterval, Swift.min(steps[p], slowest)) * 1.5 }
+        var held: (until: Double, value: Double)?
         for i in start..<count {
             let p = index(i), v = series[p]
             guard !v.isNaN else { continue }
             let bucket = Int((times[p] / width).rounded(.down) - firstBucket)
-            if bucket < 0 { held = (times[p], v) } else if bucket < columns { sums[bucket] += v; hits[bucket] += 1; newest[bucket] = times[p] }
+            if bucket < 0 { held = (times[p] + hold(p), v) } else if bucket < columns { sums[bucket] += v; hits[bucket] += 1; newest[bucket] = times[p] + hold(p) }
         }
         // When slices are narrower than the sampling interval, hold the last reading across the empty ones.
         var result = [Double?](repeating: nil, count: columns)
@@ -93,7 +100,7 @@ public struct History: Sendable {
                 let mean = sums[c] / Double(hits[c])
                 result[c] = mean
                 held = (newest[c], mean)
-            } else if let h = held, (firstBucket + Double(c)) * width - h.time < sampleInterval * 1.5 {
+            } else if let h = held, (firstBucket + Double(c)) * width < h.until {
                 result[c] = h.value
             }
         }

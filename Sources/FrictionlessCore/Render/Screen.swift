@@ -269,7 +269,13 @@ public struct Screen {
     }
 
     private mutating func cpu(_ r: Rect, _ s: Snapshot) {
-        guard let c = s.cpu else { return unavailable(r, "CPU") }
+        guard let c = s.cpu else {
+            guard s.interval == 0 else { return unavailable(r, "CPU") }
+            // The first reading after launch or wake has nothing to compare with yet.
+            frame.panel(r, title: "CPU")
+            frame.grid.put(r.x + 2, r.y + 2, "reading sensors ...")
+            return
+        }
         let columns = max(1, min((r.w - 4) / 20, c.cores.count <= 16 ? 2 : c.cores.count <= 24 ? 3 : 4))
         let coreRows = min((c.cores.count + columns - 1) / columns, max(r.h - 14, 1))
         let boxes = stack(r, [nil, coreRows, 3])

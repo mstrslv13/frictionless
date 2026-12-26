@@ -37,18 +37,17 @@ final class StatusBar: NSObject {
 
     private func rebuild(_ new: Layout) {
         layout = new
-        items.forEach { NSStatusBar.system.removeStatusItem($0.item) }
         rotation?.invalidate(); rotation = nil
         drawn.removeAll()
         // macOS adds new items on the left, so the last gauge goes in first.
         let groups: [[Gauge]] = new.mode == .split && !new.gauges.isEmpty ? new.gauges.reversed().map { [$0] } : [new.gauges]
-        items = groups.map { gauges in
-            let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-            item.autosaveName = new.mode == .split ? "gauge-\(gauges.first?.rawValue ?? "none")" : "main"
-            item.button?.target = self
-            item.button?.action = #selector(clicked(_:))
-            item.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
-            return (item, gauges)
+        let names = groups.map { new.mode == .split ? "gauge-\($0.first?.rawValue ?? "none")" : "main" }
+        if names == items.map({ $0.item.autosaveName ?? "" }) {
+            // Removing an item makes macOS forget where the user dragged it, so keep the ones that still fit.
+            items = zip(items, groups).map { ($0.item, $1) }
+        } else {
+            items.forEach { NSStatusBar.system.removeStatusItem($0.item) }
+            items = zip(names, groups).map { (makeItem($0), $1) }
         }
         if new.mode == .rotate, new.gauges.count > 1 {
             let timer = Timer(timeInterval: Double(new.seconds), repeats: true) { [weak self] _ in
@@ -58,6 +57,16 @@ final class StatusBar: NSObject {
             RunLoop.main.add(timer, forMode: .common)
             rotation = timer
         }
+    }
+
+    private func makeItem(_ name: String) -> NSStatusItem {
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        item.autosaveName = name
+        item.button?.identifier = NSUserInterfaceItemIdentifier(name)
+        item.button?.target = self
+        item.button?.action = #selector(clicked(_:))
+        item.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
+        return item
     }
 
     private func update(_ item: NSStatusItem, _ gauges: [Gauge]) {

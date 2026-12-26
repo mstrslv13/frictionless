@@ -4,11 +4,12 @@ set -euo pipefail
 cd "${0:A:h}/.."
 swift build -c release --product verify > /dev/null
 T=$(mktemp -d); SECS=${1:-12}
-netsum() { netstat -ibn | awk '$1 ~ /^(en|pdp_ip|ppp)[0-9]+$/ && $3 ~ /^<Link/ {i+=$(NF-4); o+=$(NF-1)} END {printf "%.0f %.0f\n", i, o}'; }
+netsum() { netstat -ibn | awk '$1 ~ /^(en|pdp_ip)[0-9]+$/ && $3 ~ /^<Link/ {i+=$(NF-4); o+=$(NF-1)} END {printf "%.0f %.0f\n", i, o}'; }
 disksum() { ioreg -rc IOBlockStorageDriver -l -w0 | awk '/Protocol Characteristics/ {virt = /Virtual Interface/} /"Statistics"/ {match($0,/"Bytes \(Read\)"=[0-9]+/); r=substr($0,RSTART+15,RLENGTH-15); match($0,/"Bytes \(Write\)"=[0-9]+/); w=substr($0,RSTART+16,RLENGTH-16); print r, w}'; }
-# Three busy loops: about three cores' worth of user time.
-pids=(); for i in 1 2 3; do ( while :; do :; done ) & pids+=($!); done
+# Three busy loops: about three cores' worth of user time. They end by themselves if this script is killed.
+pids=(); for i in 1 2 3; do ( until=$((SECONDS + SECS + 30)); while ((SECONDS < until)); do :; done ) & pids+=($!); done
 trap 'kill $pids 2>/dev/null || true; rm -rf $T' EXIT
+trap 'exit 1' INT TERM HUP
 sleep 1
 read ni0 no0 < <(netsum)
 top -l 2 -s $SECS -n 0 > $T/top & TOP=$!

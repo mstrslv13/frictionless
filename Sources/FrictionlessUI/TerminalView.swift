@@ -30,8 +30,11 @@ public final class TerminalView: NSView {
     public override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
     public override var focusRingType: NSFocusRingType { get { .none } set {} }
 
-    private func rebuildPainter() {
-        painter = GridPainter(pointSize: pointSize, scale: window?.backingScaleFactor ?? painter.scale)
+    /// Prepares for a display before the window is on it.
+    public func match(scale: CGFloat) { if scale != painter.scale { rebuildPainter(scale: scale) } }
+
+    private func rebuildPainter(scale: CGFloat? = nil) {
+        painter = GridPainter(pointSize: pointSize, scale: scale ?? window?.backingScaleFactor ?? painter.scale)
         needsDisplay = true
         onResize?()
     }

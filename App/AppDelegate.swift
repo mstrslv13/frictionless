@@ -13,11 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Two copies would mean two sets of menu bar items. The one already running wins.
-        if let id = Bundle.main.bundleIdentifier,
-           NSRunningApplication.runningApplications(withBundleIdentifier: id).contains(where: { $0 != .current && !$0.isTerminated }) {
-            NSApp.terminate(nil)
-            return
-        }
+        guard isOnlyCopy() else { NSApp.terminate(nil); return }
 
         monitor = Monitor()
         monitor.notifier.activate(alertsOn: monitor.prefs.alerts)
@@ -57,6 +53,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// Hands over to a running copy of this same build. For any other build it says so and waits, because
+    /// quitting without a word would look like a failed launch, and the sandbox can't quit the other copy itself.
+    private func isOnlyCopy() -> Bool {
+        #if DEBUG
+        if SelfTest.isRequested { return true }
+        #endif
+        func build(_ bundle: Bundle?) -> String? {
+            guard let info = bundle?.infoDictionary, let version = info["CFBundleShortVersionString"] as? String,
+                  let number = info["CFBundleVersion"] as? String else { return nil }
+            return "\(version) (\(number))"
+        }
+        guard let id = Bundle.main.bundleIdentifier else { return true }
+        while let other = NSRunningApplication.runningApplications(withBundleIdentifier: id).first(where: { $0 != .current && !$0.isTerminated }) {
+            let running = build(other.bundleURL.flatMap(Bundle.init(url:)))
+            if let url = other.bundleURL, let running, running == build(.main) {
+                NSWorkspace.shared.open(url)
+                return false
+            }
+            let alert = NSAlert()
+            alert.messageText = "Another version of Frictionless Monitor is running"
+            alert.informativeText = "Quit \(running.map { "version \($0)" } ?? "the other copy") from its menu bar item, then click Continue."
+            alert.addButton(withTitle: "Continue")
+            alert.addButton(withTitle: "Cancel")
+            NSApp.activate(ignoringOtherApps: true)
+            if alert.runModal() != .alertFirstButtonReturn { return false }
+        }
+        return true
+    }
+
     /// Opening the app again always gets you a window, even if the notch hides the menu bar item.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
         showWindow(page: nil)
@@ -70,8 +95,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let prefs = monitor.prefs
         hotkey.isEnabled = prefs.hotkey
         window?.level = prefs.keepOnTop ? .floating : .normal
+        if panel.isVisible { panel.reanchor(to: statusBar.buttons) }
         if prefs.textSize != appliedTextSize {
             appliedTextSize = prefs.textSize
+            // The screens may hear about the change after this does, and the sizes below depend on it.
+            panelScreen.view.pointSize = CGFloat(prefs.textSize)
+            windowScreen?.view.pointSize = CGFloat(prefs.textSize)
             if panel.isVisible { panel.fit() }
             window?.applyLimits()
         }

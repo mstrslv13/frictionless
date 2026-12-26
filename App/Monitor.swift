@@ -39,11 +39,14 @@ final class Monitor {
             await sampler.rebase()
             let clock = ContinuousClock()
             var next = clock.now
+            // Rates need two readings, so take the second one soon instead of leaving the screen empty.
+            var step = min(interval, 0.5)
             while !Task.isCancelled {
                 let snapshot = await sampler.sample()
                 guard !Task.isCancelled, let self else { return }
                 self.ingest(snapshot)
-                next += .seconds(interval)
+                next += .seconds(step)
+                step = interval
                 // Fell behind (a busy Mac, a debugger): skip ahead instead of sampling in a burst.
                 if next < clock.now { next = clock.now + .seconds(interval) }
                 try? await clock.sleep(until: next, tolerance: .milliseconds(Int(interval * 50)))

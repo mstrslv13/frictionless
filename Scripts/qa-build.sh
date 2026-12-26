@@ -3,6 +3,7 @@
 # (which skip menu-bar-only apps). Extra arguments go to xcodebuild.
 set -euo pipefail
 cd "${0:A:h}/.."
+mkdir -p build
 xcodegen generate -q
 xcodebuild -project FrictionlessMonitor.xcodeproj -scheme FrictionlessMonitor -configuration "${CONFIG:-Debug}" PRODUCT_BUNDLE_IDENTIFIER=mstrslv.FrictionlessMonitor.dev \
   -derivedDataPath build/dd build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= "$@" > build/qa.log 2>&1 \
