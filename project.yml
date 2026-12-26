@@ -1,0 +1,63 @@
+name: FrictionlessMonitor
+options:
+  bundleIdPrefix: mstrslv
+  deploymentTarget: { macOS: "13.0" }
+  createIntermediateGroups: true
+packages:
+  Frictionless: { path: . }
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "201"
+    DEVELOPMENT_TEAM: V34B6J7FGG
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+targets:
+  FrictionlessMonitor:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes: ["*.entitlements", "Info.plist", "AppIcon.icon"]
+      - path: App/AppIcon.icon
+        type: file
+        buildPhase: resources
+    dependencies:
+      - package: Frictionless
+        products: [FrictionlessCore, FrictionlessUI]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Frictionless Monitor
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        NSPrincipalClass: NSApplication
+        NSHumanReadableCopyright: Copyright © 2025-2026 William Azada. All rights reserved.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_NAME: FrictionlessMonitor
+        PRODUCT_BUNDLE_IDENTIFIER: mstrslv.FrictionlessMonitor
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: App/FrictionlessMonitor.entitlements
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        ARCHS: "arm64 x86_64"
+        DEAD_CODE_STRIPPING: YES
+      configs:
+        # A separate identity, so a development build runs beside the installed app and has its own settings.
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: mstrslv.FrictionlessMonitor.dev
+          ONLY_ACTIVE_ARCH: YES
+        Release:
+          ONLY_ACTIVE_ARCH: NO
+schemes:
+  FrictionlessMonitor:
+    build: { targets: { FrictionlessMonitor: all } }
+    run: { config: Debug }
+    archive: { config: Release }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "2600"
+   LastUpgradeVersion = "1430"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
       buildImplicitDependencies = "YES"
-      buildArchitectures = "Automatic">
+      runPostActionsOnFailure = "NO">
       <BuildActionEntries>
          <BuildActionEntry
             buildForTesting = "YES"
@@ -15,7 +15,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "F8FAC0722EE3ADD600FD85D7"
+               BlueprintIdentifier = "339BA9B3F44C17C4D52C6556"
                BuildableName = "FrictionlessMonitor.app"
                BlueprintName = "FrictionlessMonitor"
                ReferencedContainer = "container:FrictionlessMonitor.xcodeproj">
@@ -27,12 +27,19 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES">
-      <TestPlans>
-         <TestPlanReference
-            reference = "container:TestPlan.xctestplan">
-         </TestPlanReference>
-      </TestPlans>
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      onlyGenerateCoverageForSpecifiedTargets = "NO">
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "339BA9B3F44C17C4D52C6556"
+            BuildableName = "FrictionlessMonitor.app"
+            BlueprintName = "FrictionlessMonitor"
+            ReferencedContainer = "container:FrictionlessMonitor.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
+      <Testables>
+      </Testables>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
@@ -48,12 +55,14 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F8FAC0722EE3ADD600FD85D7"
+            BlueprintIdentifier = "339BA9B3F44C17C4D52C6556"
             BuildableName = "FrictionlessMonitor.app"
             BlueprintName = "FrictionlessMonitor"
             ReferencedContainer = "container:FrictionlessMonitor.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
@@ -65,7 +74,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F8FAC0722EE3ADD600FD85D7"
+            BlueprintIdentifier = "339BA9B3F44C17C4D52C6556"
             BuildableName = "FrictionlessMonitor.app"
             BlueprintName = "FrictionlessMonitor"
             ReferencedContainer = "container:FrictionlessMonitor.xcodeproj">
