@@ -6,133 +6,199 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		07825B7593ED7E0EFAFA0243 /* ScreenController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2567E722647CABBCFCF5F91 /* ScreenController.swift */; };
+		0CBD495977EA8F82322F5DDA /* FrictionlessUI in Frameworks */ = {isa = PBXBuildFile; productRef = B64E472D40C1EC032ECFC493 /* FrictionlessUI */; };
+		2907A56BBF2E4E168463B112 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = ABFD6AD91B3C5C7B9A0664C7 /* AppIcon.icon */; };
+		3A04ADE042F6F14FA9F281E6 /* StatusBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 646FCCE3E50189945C1B41D1 /* StatusBar.swift */; };
+		3DE1B01C0E4310B91B9B662D /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DD8F11F4D0BAA7027CC01C3 /* main.swift */; };
+		600EBA397965A68A8FA4F637 /* SelfTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01D463967EDADD0C7C041E8F /* SelfTest.swift */; };
+		7BB3336B1831FE51B363C3DE /* Windows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 962CB53528537A0FA7E38740 /* Windows.swift */; };
+		B75D66B52CDE0F6CEAB49102 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDEF56E0FA2CE53A3F2CDE18 /* AppDelegate.swift */; };
+		BCF5C7761E2A5F332DD050A2 /* FrictionlessCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9AEA63C0C3D8839834D91000 /* FrictionlessCore */; };
+		C4EB2F56ABF984CAB3099E0F /* Hotkey.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F2F3669BA89A64E47BDA6E /* Hotkey.swift */; };
+		D45CAF4A2464BBFB35A025D6 /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F356BEB1EB5EBF32749F60 /* LoginItem.swift */; };
+		E5D33CE0015B9B881C9B9282 /* Monitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6B33548030C1E3B599B451B /* Monitor.swift */; };
+		F74686309222C4C6A9B0F75A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5004A30203E72E838AB06623 /* PrivacyInfo.xcprivacy */; };
+		FEB43952F21491D4E7DCE917 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B0052D6546D0415A1BAE620 /* Notifier.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
-		F8FAC0732EE3ADD600FD85D7 /* FrictionlessMonitor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FrictionlessMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		01D463967EDADD0C7C041E8F /* SelfTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfTest.swift; sourceTree = "<group>"; };
+		21F356BEB1EB5EBF32749F60 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
+		5004A30203E72E838AB06623 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		5B0052D6546D0415A1BAE620 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		646FCCE3E50189945C1B41D1 /* StatusBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBar.swift; sourceTree = "<group>"; };
+		6DD8F11F4D0BAA7027CC01C3 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		962CB53528537A0FA7E38740 /* Windows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Windows.swift; sourceTree = "<group>"; };
+		A0F2F3669BA89A64E47BDA6E /* Hotkey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hotkey.swift; sourceTree = "<group>"; };
+		ABFD6AD91B3C5C7B9A0664C7 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		B6B33548030C1E3B599B451B /* Monitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Monitor.swift; sourceTree = "<group>"; };
+		CD5C03433547908C0E2E0663 /* Frictionless-v2 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "Frictionless-v2"; path = .; sourceTree = SOURCE_ROOT; };
+		D2567E722647CABBCFCF5F91 /* ScreenController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenController.swift; sourceTree = "<group>"; };
+		E1CAECA2E62747B38632B11F /* FrictionlessMonitor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FrictionlessMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EDEF56E0FA2CE53A3F2CDE18 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		F8FAC0752EE3ADD600FD85D7 /* FrictionlessMonitor */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = FrictionlessMonitor;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
-
 /* Begin PBXFrameworksBuildPhase section */
-		F8FAC0702EE3ADD600FD85D7 /* Frameworks */ = {
+		2229920DB215306F4FD7EBB4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BCF5C7761E2A5F332DD050A2 /* FrictionlessCore in Frameworks */,
+				0CBD495977EA8F82322F5DDA /* FrictionlessUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		F8FAC06A2EE3ADD600FD85D7 = {
+		47F0595899B033F67D77D14B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F8FAC0752EE3ADD600FD85D7 /* FrictionlessMonitor */,
-				F8FAC0742EE3ADD600FD85D7 /* Products */,
+				E1CAECA2E62747B38632B11F /* FrictionlessMonitor.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		86FF9ED8F1BE7C42DC46F611 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				CD5C03433547908C0E2E0663 /* Frictionless-v2 */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		8849155A5159E2684174E000 = {
+			isa = PBXGroup;
+			children = (
+				95CDEF7D401B3DC2AEBAF923 /* App */,
+				86FF9ED8F1BE7C42DC46F611 /* Packages */,
+				47F0595899B033F67D77D14B /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		F8FAC0742EE3ADD600FD85D7 /* Products */ = {
+		95CDEF7D401B3DC2AEBAF923 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				F8FAC0732EE3ADD600FD85D7 /* FrictionlessMonitor.app */,
+				EDEF56E0FA2CE53A3F2CDE18 /* AppDelegate.swift */,
+				ABFD6AD91B3C5C7B9A0664C7 /* AppIcon.icon */,
+				A0F2F3669BA89A64E47BDA6E /* Hotkey.swift */,
+				21F356BEB1EB5EBF32749F60 /* LoginItem.swift */,
+				6DD8F11F4D0BAA7027CC01C3 /* main.swift */,
+				B6B33548030C1E3B599B451B /* Monitor.swift */,
+				5B0052D6546D0415A1BAE620 /* Notifier.swift */,
+				5004A30203E72E838AB06623 /* PrivacyInfo.xcprivacy */,
+				D2567E722647CABBCFCF5F91 /* ScreenController.swift */,
+				01D463967EDADD0C7C041E8F /* SelfTest.swift */,
+				646FCCE3E50189945C1B41D1 /* StatusBar.swift */,
+				962CB53528537A0FA7E38740 /* Windows.swift */,
 			);
-			name = Products;
+			path = App;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		F8FAC0722EE3ADD600FD85D7 /* FrictionlessMonitor */ = {
+		339BA9B3F44C17C4D52C6556 /* FrictionlessMonitor */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F8FAC07E2EE3ADD800FD85D7 /* Build configuration list for PBXNativeTarget "FrictionlessMonitor" */;
+			buildConfigurationList = F217E167B95670B8CD1F002E /* Build configuration list for PBXNativeTarget "FrictionlessMonitor" */;
 			buildPhases = (
-				F8FAC06F2EE3ADD600FD85D7 /* Sources */,
-				F8FAC0702EE3ADD600FD85D7 /* Frameworks */,
-				F8FAC0712EE3ADD600FD85D7 /* Resources */,
+				C266D320403B344BF2D11680 /* Sources */,
+				4C25B462A4E98FCAD77DB5E6 /* Resources */,
+				2229920DB215306F4FD7EBB4 /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				F8FAC0752EE3ADD600FD85D7 /* FrictionlessMonitor */,
-			);
 			name = FrictionlessMonitor;
 			packageProductDependencies = (
+				9AEA63C0C3D8839834D91000 /* FrictionlessCore */,
+				B64E472D40C1EC032ECFC493 /* FrictionlessUI */,
 			);
 			productName = FrictionlessMonitor;
-			productReference = F8FAC0732EE3ADD600FD85D7 /* FrictionlessMonitor.app */;
+			productReference = E1CAECA2E62747B38632B11F /* FrictionlessMonitor.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		F8FAC06B2EE3ADD600FD85D7 /* Project object */ = {
+		97FB18B05139CF7DE5383B7C /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2600;
-				LastUpgradeCheck = 2600;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
 				TargetAttributes = {
-					F8FAC0722EE3ADD600FD85D7 = {
-						CreatedOnToolsVersion = 26.0.1;
+					339BA9B3F44C17C4D52C6556 = {
+						DevelopmentTeam = V34B6J7FGG;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = F8FAC06E2EE3ADD600FD85D7 /* Build configuration list for PBXProject "FrictionlessMonitor" */;
+			buildConfigurationList = 0EAA01CFE9D63DCCFCBFE299 /* Build configuration list for PBXProject "FrictionlessMonitor" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				en,
 			);
-			mainGroup = F8FAC06A2EE3ADD600FD85D7;
+			mainGroup = 8849155A5159E2684174E000;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				DFECE81E84A9610DECBADCFC /* XCLocalSwiftPackageReference "." */,
+			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = F8FAC0742EE3ADD600FD85D7 /* Products */;
+			productRefGroup = 47F0595899B033F67D77D14B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				F8FAC0722EE3ADD600FD85D7 /* FrictionlessMonitor */,
+				339BA9B3F44C17C4D52C6556 /* FrictionlessMonitor */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		F8FAC0712EE3ADD600FD85D7 /* Resources */ = {
+		4C25B462A4E98FCAD77DB5E6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2907A56BBF2E4E168463B112 /* AppIcon.icon in Resources */,
+				F74686309222C4C6A9B0F75A /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		F8FAC06F2EE3ADD600FD85D7 /* Sources */ = {
+		C266D320403B344BF2D11680 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B75D66B52CDE0F6CEAB49102 /* AppDelegate.swift in Sources */,
+				C4EB2F56ABF984CAB3099E0F /* Hotkey.swift in Sources */,
+				D45CAF4A2464BBFB35A025D6 /* LoginItem.swift in Sources */,
+				E5D33CE0015B9B881C9B9282 /* Monitor.swift in Sources */,
+				FEB43952F21491D4E7DCE917 /* Notifier.swift in Sources */,
+				07825B7593ED7E0EFAFA0243 /* ScreenController.swift in Sources */,
+				600EBA397965A68A8FA4F637 /* SelfTest.swift in Sources */,
+				3A04ADE042F6F14FA9F281E6 /* StatusBar.swift in Sources */,
+				7BB3336B1831FE51B363C3DE /* Windows.swift in Sources */,
+				3DE1B01C0E4310B91B9B662D /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		F8FAC07C2EE3ADD800FD85D7 /* Debug */ = {
+		787D3B90D70406FE310BB162 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -159,17 +225,103 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 200;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = V34B6J7FGG;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 2.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		E9276DA4FD052F2DC48CE2D0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "arm64 x86_64";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/FrictionlessMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = mstrslv.FrictionlessMonitor;
+				PRODUCT_NAME = FrictionlessMonitor;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		EB01BAD5DD3CEE09A05D091F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 200;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = V34B6J7FGG;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
 					"$(inherited)",
+					"DEBUG=1",
 				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -177,199 +329,83 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				"INFOPLIST_FILE[sdk=*]" = "";
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.7;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 2.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
-		F8FAC07D2EE3ADD800FD85D7 /* Release */ = {
+		F51FC2449E648C5D0A31984D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.7;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
+				ARCHS = "arm64 x86_64";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/FrictionlessMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = mstrslv.FrictionlessMonitor.dev;
+				PRODUCT_NAME = FrictionlessMonitor;
 				SDKROOT = macosx;
-				SWIFT_COMPILATION_MODE = wholemodule;
-			};
-			name = Release;
-		};
-		F8FAC07F2EE3ADD800FD85D7 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
-				AUTOMATION_APPLE_EVENTS = YES;
-				CODE_SIGN_ENTITLEMENTS = FrictionlessMonitor/FrictionlessMonitor.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = V34B6J7FGG;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
-				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
-				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
-				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
-				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
-				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
-				ENABLE_USER_SELECTED_FILES = readonly;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Frictionless Monitor";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 14.6;
-				MARKETING_VERSION = 1.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = mstrslv.FrictionlessMonitor;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
-				RUNTIME_EXCEPTION_ALLOW_JIT = NO;
-				RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY = NO;
-				RUNTIME_EXCEPTION_DEBUGGING_TOOL = YES;
-				RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION = NO;
-				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
-		};
-		F8FAC0802EE3ADD800FD85D7 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
-				AUTOMATION_APPLE_EVENTS = YES;
-				CODE_SIGN_ENTITLEMENTS = FrictionlessMonitor/FrictionlessMonitor.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = V34B6J7FGG;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
-				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
-				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
-				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
-				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
-				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
-				ENABLE_USER_SELECTED_FILES = readonly;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Frictionless Monitor";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 14.6;
-				MARKETING_VERSION = 1.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = mstrslv.FrictionlessMonitor;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
-				RUNTIME_EXCEPTION_ALLOW_JIT = NO;
-				RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY = NO;
-				RUNTIME_EXCEPTION_DEBUGGING_TOOL = YES;
-				RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION = NO;
-				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F8FAC06E2EE3ADD600FD85D7 /* Build configuration list for PBXProject "FrictionlessMonitor" */ = {
+		0EAA01CFE9D63DCCFCBFE299 /* Build configuration list for PBXProject "FrictionlessMonitor" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F8FAC07C2EE3ADD800FD85D7 /* Debug */,
-				F8FAC07D2EE3ADD800FD85D7 /* Release */,
+				EB01BAD5DD3CEE09A05D091F /* Debug */,
+				787D3B90D70406FE310BB162 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		F8FAC07E2EE3ADD800FD85D7 /* Build configuration list for PBXNativeTarget "FrictionlessMonitor" */ = {
+		F217E167B95670B8CD1F002E /* Build configuration list for PBXNativeTarget "FrictionlessMonitor" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F8FAC07F2EE3ADD800FD85D7 /* Debug */,
-				F8FAC0802EE3ADD800FD85D7 /* Release */,
+				F51FC2449E648C5D0A31984D /* Debug */,
+				E9276DA4FD052F2DC48CE2D0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DFECE81E84A9610DECBADCFC /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9AEA63C0C3D8839834D91000 /* FrictionlessCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FrictionlessCore;
+		};
+		B64E472D40C1EC032ECFC493 /* FrictionlessUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FrictionlessUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = F8FAC06B2EE3ADD600FD85D7 /* Project object */;
+	rootObject = 97FB18B05139CF7DE5383B7C /* Project object */;
 }

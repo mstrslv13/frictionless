@@ -1,104 +1,65 @@
-# Frictionless
+# Frictionless Monitor
 
-**The system monitor for minimalists.**
+A system monitor for the Mac menu bar that looks like a terminal. White on black, nothing else.
 
-Designed exclusively for macOS, Frictionless replaces cluttered, noisy dashboards with a precision-engineered, "OLED Black" interface that disappears into your workflow until you need it.
+![Overview page](Marketing/overview.png)
 
-![Frictionless Icon](FrictionlessMonitor/FrictionlessMonitor/Resources/FrictionlessIcon.jpg)
+## What it shows
 
-## Features
+| Page | Readings |
+|---|---|
+| CPU | total, user, system, every core (performance and efficiency), load, processes, threads |
+| GPU | device, renderer and tiler use, memory |
+| Memory | app, wired, compressed, cached, free, swap, pressure |
+| Disk | read and write speed, operations per second, every volume with purgeable space |
+| Network | down and up speed, each port, link speed, router, totals |
+| Power | watts, battery health and cycles, thermal state, Low Power Mode |
 
-- **True OLED Black**: The first system monitor designed to look stunning on modern displays. No greys, just absolute black.
-- **Zero-Click Info**: See your CPU, RAM, Disk, and Network stats instantly in your Menu Bar.
-- **Beautiful Real-Time Charts**: 
-  - CPU: Stacked area chart showing System (red) and User (blue) usage with live legend
-  - Network: Activity visualization with download (purple) and upload (orange) streams
-  - All charts feature OLED black backgrounds and smooth animations
-- **Intelligent Color Coding**: 
-  - Disk space uses traffic light system (green/yellow/red) based on available capacity
-  - All metrics color-coded for instant status recognition
-- **Frictionless Detail**: Click any stat for a beautiful, distraction-free popover with historical graphs and deep insights.
-- **Detachable Windows**: Pin specific monitors (like CPU or Network) to your desktop for permanent visibility.
-- **Unified Icon Mode**: Save menu bar space by consolidating all stats into one icon that rotates intelligently.
-- **Privacy First**: No tracking, no analytics, no cloud. Your system data stays on your system.
+Graphs cover the last 1, 5, 15 or 60 minutes. Alerts for sustained CPU load and low disk space are off until you turn them on.
 
-## Installation
+## Keys
 
-### Download
+`1`-`7` pages, `tab` next, `w` time span, `p` pause, `y` copy the screen as text, `e` copy history as CSV,
+`o` open in a window, `s` settings, `?` help, `esc` close, `Q` quit.
 
-Download the latest release from the [Releases](https://github.com/mstrslv13/frictionless/releases) page or install via the App Store.
+## Requirements
 
-### Manual Installation
+macOS 13 or later, Apple silicon or Intel. GPU and power readings appear on Macs that report them.
 
-1. Download `Frictionless-Installer.dmg`
-2. Open the DMG
-3. Drag `Frictionless.app` to your Applications folder
-4. Launch from Applications or Spotlight
+## Privacy
 
-## Usage
+The app runs in the App Sandbox with no network access. It collects nothing.
 
-### Getting Started
+## How the numbers are made
 
-1. **Launch** the app from your Applications folder
-2. Grant any necessary permissions when prompted
-3. Frictionless will appear in your **Menu Bar** (default: Unified Icon mode)
+- **CPU** is the change in kernel tick counters between two samples, safe across counter wrap.
+- **Memory used** is app + wired + compressed, the same sum Activity Monitor shows.
+- **Network** uses 64-bit interface counters from physical ports only, so VPN traffic is not counted twice.
+- **Disk available** is free space plus what macOS can purge, as Finder shows it.
+- **Watts** come from the Mac's own telemetry, which refreshes about once a minute. The power page shows each reading's age.
 
-### View Modes
+`./Scripts/verify-accuracy.sh` checks the readings against `top`, `vm_stat`, `netstat`, `df` and `sysctl` under load.
 
-**Unified Icon Mode** (Default)
-- Single rotating icon in the menu bar
-- Click to see all stats in one compact popover
-- Configurable rotation interval (1-30 seconds)
+## Building
 
-**Separate Icons Mode**
-- Individual icons for CPU, RAM, Disk, and Network
-- Click any icon to see detailed stats for that resource
-- Enable/disable individual monitors in Settings
+Needs Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
-### Settings
+```bash
+swift test                    # unit, layout and live sensor tests
+./Scripts/qa-build.sh         # development build in build/
+./Scripts/release.sh          # signed App Store package and DMG in build/release/
+./Scripts/make-promo.sh       # App Store images and clips (needs ffmpeg)
+```
 
-Access settings by clicking the gear icon (⚙️) in any popover:
+`FrictionlessMonitor.xcodeproj` is generated from `project.yml`; edit that, then run `xcodegen`.
 
-- **View Mode**: Toggle between Unified and Separate Icons
-- **Update Interval**: Adjust rotation speed (Unified mode)
-- **Resource Visibility**: Enable/disable specific monitors
-- **Display Format**: Choose between Percent, Used, or Free for RAM/Disk
-- **Theme**: Always OLED Black (as it should be)
-- **Launch at Login**: Auto-start on system boot (enabled by default)
-
-### Keyboard Shortcuts
-
-- **Quit**: `Cmd + Q` (when popover is open)
-
-## System Requirements
-
-- macOS 13.0 (Ventura) or later
-- Apple Silicon or Intel Mac
-
-## Privacy & Permissions
-
-Frictionless only accesses:
-- System resource usage (CPU, RAM, Disk, Network)
-- Running process information (for Process Manager)
-
-**No data leaves your Mac. Ever.**
-
-## Credits
-
-Designed and developed by **William Azada** ([mstrslv13](https://github.com/mstrslv13))
-
-Built for those who value aesthetics as much as performance.
+| Path | Contents |
+|---|---|
+| `Sources/FrictionlessCore` | sampling, history, alerts and the character-grid renderer |
+| `Sources/FrictionlessUI` | draws the grid and the menu bar gauges |
+| `App` | windows, menu bar items, settings |
+| `Sources/promo`, `Sources/verify` | artwork and accuracy tools, not shipped |
 
 ## License
 
-Copyright © 2025 William Azada. All rights reserved.
-
-## Support
-
-For issues, feature requests, or questions:
-- Open an issue on [GitHub](https://github.com/mstrslv13/frictionless/issues)
-- Contact: [Your support email/link]
-
----
-
-*Frictionless: Because your system monitor shouldn't be louder than your system.*
+Copyright © 2025-2026 William Azada. All rights reserved. See [LICENSE](LICENSE). Bugs and requests: [issues](https://github.com/mstrslv13/frictionless/issues).

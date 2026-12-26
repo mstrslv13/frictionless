@@ -1,7 +1,4 @@
-# This workflow will build a Swift project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-swift
-
-name: Swift
+name: Test
 
 on:
   push:
@@ -9,11 +6,24 @@ on:
   pull_request:
     branches: ["main"]
 
-jobs:
-  build:
-    runs-on: macos-latest
+permissions:
+  contents: read
 
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build
-        run: swift build -v
+      - name: Use the newest Xcode 26
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: swift test
+
+  app:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -project FrictionlessMonitor.xcodeproj -scheme FrictionlessMonitor -configuration Release build CODE_SIGNING_ALLOWED=NO
